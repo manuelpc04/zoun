@@ -21,6 +21,29 @@
 
 ---
 
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/zoun-dark-red.png" alt="Zoun dark theme with dynamic crimson accent over Rocket League" />
+      <br /><sub>Dark theme · Dynamic crimson accent</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/zoun-dark-cyan.png" alt="Zoun dark theme with dynamic cyan accent over Rocket League" />
+      <br /><sub>Dark theme · Dynamic cyan accent</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="docs/screenshots/zoun-light-gold.png" alt="Zoun light theme with dynamic warm gold accent over Rocket League" />
+      <br /><sub>Light theme · Dynamic warm gold accent</sub>
+    </td>
+    <td align="center">
+      <img src="docs/screenshots/zoun-light-blue.png" alt="Zoun light theme with dynamic sky blue and orange accent over Rocket League" />
+      <br /><sub>Light theme · Dynamic sky &amp; orange accent</sub>
+    </td>
+  </tr>
+</table>
+
 ## Why Zoun?
 
 I built Zoun because I missed having a console-style quick menu on Windows. Whenever I wanted to lower a friend's volume in Discord, mute an app, or skip a track on Spotify mid-game, I had to Alt-Tab or open three different windows. Zoun puts all of that in a single side dock you can pull up with a shortcut or with your controller (PS, Xbox, Home, or any custom button/combo).
