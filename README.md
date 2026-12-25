@@ -25,21 +25,21 @@
   <tr>
     <td align="center">
       <img src="docs/screenshots/zoun-dark-red.png" alt="Zoun dark theme with dynamic crimson accent over Rocket League" />
-      <br /><sub>Dark theme · Dynamic crimson accent</sub>
+      <br /><sub>Dark theme</sub>
     </td>
     <td align="center">
       <img src="docs/screenshots/zoun-dark-cyan.png" alt="Zoun dark theme with dynamic cyan accent over Rocket League" />
-      <br /><sub>Dark theme · Dynamic cyan accent</sub>
+      <br /><sub>Dark theme</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
       <img src="docs/screenshots/zoun-light-gold.png" alt="Zoun light theme with dynamic warm gold accent over Rocket League" />
-      <br /><sub>Light theme · Dynamic warm gold accent</sub>
+      <br /><sub>Light theme</sub>
     </td>
     <td align="center">
       <img src="docs/screenshots/zoun-light-blue.png" alt="Zoun light theme with dynamic sky blue and orange accent over Rocket League" />
-      <br /><sub>Light theme · Dynamic sky &amp; orange accent</sub>
+      <br /><sub>Light theme</sub>
     </td>
   </tr>
 </table>
