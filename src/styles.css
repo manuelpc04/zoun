@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--zoun-font-sans);
+  --font-display: var(--zoun-font-display);
+  --font-mono: var(--zoun-font-mono);
+}
+
+:root {
+  color-scheme: dark;
+  --zoun-accent: #8b5cf6;
+  --zoun-dock-color: #0a0e18;
+  --zoun-dock-tint-border: rgba(255, 255, 255, 0.12);
+  --zoun-font-sans: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-display: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-mono: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+
+  /* Dark theme defaults (Consola Moderna sólida uniforme) */
+  --zoun-dock-border: rgba(255, 255, 255, 0.12);
+  --zoun-dock-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  --zoun-card-bg: #1b2336;
+  --zoun-card-border: rgba(255, 255, 255, 0.13);
+  --zoun-card-highlight: 0 6px 16px -6px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  --zoun-surface-subtle: #131928;
+  --zoun-surface-hover: #242f47;
+  --zoun-input-bg: #0f1421;
+
+  --zoun-text: #f8fafc;
+  --zoun-text-secondary: #cbd5e1;
+  --zoun-text-muted: #94a3b8;
+  --zoun-text-faint: #64748b;
+
+  --zoun-track-bg: rgba(255, 255, 255, 0.15);
+  --zoun-thumb-bg: #ffffff;
+  --zoun-scrollbar: rgba(255, 255, 255, 0.16);
+
+  /* Estados semánticos de voz (CHAT) */
+  --discord-green: #57c77c;
+  --discord-green-dot: #23a55a;
+  --discord-green-bg: rgba(35, 165, 90, 0.14);
+  --discord-green-border: rgba(87, 199, 124, 0.28);
+  --discord-red: #f23f42;
+  --discord-red-bg: rgba(218, 55, 60, 0.22);
+  --discord-red-hover: rgba(218, 55, 60, 0.34);
+  --discord-red-border: rgba(242, 63, 66, 0.32);
+  --discord-amber: #f0b232;
+  --discord-amber-bg: rgba(240, 178, 50, 0.15);
+  --discord-amber-border: rgba(240, 178, 50, 0.32);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --zoun-dock-color: #dde4f0;
+  --zoun-dock-tint-border: rgba(15, 23, 42, 0.14);
+  --zoun-dock-border: rgba(15, 23, 42, 0.14);
+  --zoun-dock-shadow: 0 3px 8px -2px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  --zoun-card-bg: #ffffff;
+  --zoun-card-border: rgba(15, 23, 42, 0.10);
+  --zoun-card-highlight: 0 4px 12px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  --zoun-surface-subtle: #f1f5f9;
+  --zoun-surface-hover: #e2e8f0;
+  --zoun-input-bg: #ffffff;
+
+  --zoun-text: #0f172a;
+  --zoun-text-secondary: #334155;
+  --zoun-text-muted: #64748b;
+  --zoun-text-faint: #94a3b8;
+
+  --zoun-track-bg: rgba(15, 23, 42, 0.12);
+  --zoun-thumb-bg: #ffffff;
+  --zoun-scrollbar: rgba(15, 23, 42, 0.18);
+
+  --discord-green: #248046;
+  --discord-green-dot: #23a55a;
+  --discord-green-bg: rgba(36, 128, 70, 0.12);
+  --discord-green-border: rgba(36, 128, 70, 0.28);
+  --discord-red: #da373c;
+  --discord-red-bg: rgba(218, 55, 60, 0.14);
+  --discord-red-hover: rgba(218, 55, 60, 0.24);
+  --discord-red-border: rgba(218, 55, 60, 0.30);
+  --discord-amber: #b45309;
+  --discord-amber-bg: rgba(217, 119, 6, 0.14);
+  --discord-amber-border: rgba(217, 119, 6, 0.30);
+}
+
+/* Modo Dinámico con carátula: tarjetas transparentes legibles sobre el 2.º color del panel */
+:root[data-dynamic-dock="true"] {
+  --zoun-card-bg: rgba(10, 14, 24, 0.40);
+  --zoun-card-border: rgba(255, 255, 255, 0.14);
+  --zoun-card-highlight: 0 6px 16px -6px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  --zoun-surface-subtle: rgba(255, 255, 255, 0.08);
+  --zoun-surface-hover: rgba(255, 255, 255, 0.15);
+  --zoun-input-bg: rgba(10, 14, 24, 0.46);
+  --zoun-text: #f8fafc;
+  --zoun-text-secondary: rgba(248, 250, 252, 0.88);
+  --zoun-text-muted: rgba(248, 250, 252, 0.72);
+  --zoun-text-faint: rgba(248, 250, 252, 0.54);
+  --zoun-track-bg: rgba(255, 255, 255, 0.22);
+}
+
+:root[data-theme="light"][data-dynamic-dock="true"] {
+  --zoun-card-bg: rgba(255, 255, 255, 0.34);
+  --zoun-card-border: rgba(15, 23, 42, 0.14);
+  --zoun-card-highlight: 0 4px 12px -4px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --zoun-surface-subtle: rgba(255, 255, 255, 0.28);
+  --zoun-surface-hover: rgba(255, 255, 255, 0.46);
+  --zoun-input-bg: rgba(255, 255, 255, 0.55);
+  --zoun-text: #0f172a;
+  --zoun-text-secondary: rgba(15, 23, 42, 0.88);
+  --zoun-text-muted: rgba(15, 23, 42, 0.74);
+  --zoun-text-faint: rgba(15, 23, 42, 0.58);
+  --zoun-track-bg: rgba(15, 23, 42, 0.18);
+}
+
+:root[data-font="sora"] {
+  --zoun-font-sans: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-display: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-mono: "Sora", "Segoe UI Variable", system-ui, sans-serif;
+}
+
+:root[data-font="exo2"] {
+  --zoun-font-sans: "Exo 2", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-display: "Exo 2", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-mono: "Exo 2", "Segoe UI Variable", system-ui, sans-serif;
+}
+
+:root[data-font="michroma"] {
+  --zoun-font-sans: "Inter", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-display: "Michroma", "Inter", system-ui, sans-serif;
+  --zoun-font-mono: "Michroma", "Inter", system-ui, sans-serif;
+}
+
+:root[data-font="geist"] {
+  --zoun-font-sans: "Geist", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-display: "Geist", "Segoe UI Variable", system-ui, sans-serif;
+  --zoun-font-mono: "Geist Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+/* Ajuste óptico para Michroma (trazo ancho estilo hi-fi) */
+:root[data-font="michroma"] .zoun-brand-title {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+:root[data-font="michroma"] .zoun-clock {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+:root[data-font="michroma"] .zoun-track-title {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+:root[data-font="michroma"] .font-mono:not(.zoun-clock) {
+  letter-spacing: -0.03em;
+}
+
+:root[data-font="michroma"] .zoun-slider-value {
+  font-size: 9.5px;
+  font-weight: 400;
+}
+
+/* Cifras tabulares consistentes en todos los contadores numéricos */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+html,
+body {
+  font-family: var(--zoun-font-sans);
+}
+
+body {
+  color: var(--zoun-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Superficies Glass del Dock y tarjetas */
+.zoun-dock {
+  background-color: var(--zoun-dock-color);
+  border: 1px solid var(--zoun-dock-border);
+  border-radius: 56px;
+  box-shadow: var(--zoun-dock-shadow);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  color: var(--zoun-text);
+  transition: background-color 420ms ease, border-color 420ms ease;
+}
+
+:root[data-dynamic-dock="true"] .zoun-dock {
+  border-color: color-mix(in srgb, var(--zoun-dock-tint-border) 36%, var(--zoun-dock-border));
+}
+
+.zoun-card {
+  background: var(--zoun-card-bg);
+  border: 1px solid var(--zoun-card-border);
+  box-shadow: var(--zoun-card-highlight);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+/* Radios concéntricos automáticos para la primera y última tarjeta del dock */
+.zoun-dock-cards > .zoun-card:first-child {
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.zoun-dock-cards > .zoun-card:last-child {
+  border-bottom-left-radius: 32px;
+  border-bottom-right-radius: 32px;
+}
+
+.zoun-channel-row:hover:not(:focus-visible) {
+  border-color: var(--zoun-accent);
+  box-shadow: 0 0 0 1px var(--zoun-accent);
+}
+
+[data-gamepad-nav="true"] .zoun-channel-row:focus {
+  border-color: var(--zoun-card-border);
+  box-shadow: none;
+}
+
+/* Controles y estados semánticos de voz (CHAT) */
+.zoun-discord-voice-bar {
+  background: var(--zoun-surface-subtle);
+  border: 1px solid var(--discord-green-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--discord-green) 10%, transparent);
+}
+
+.zoun-discord-btn {
+  background: var(--zoun-surface-subtle);
+  border: 1px solid var(--zoun-card-border);
+  color: var(--zoun-text-secondary);
+}
+
+.zoun-discord-btn:hover {
+  background: var(--zoun-surface-hover);
+  color: var(--zoun-text);
+}
+
+.zoun-discord-btn-danger {
+  background: var(--discord-red-bg);
+  border: 1px solid var(--discord-red-border);
+  color: var(--discord-red);
+}
+
+.zoun-discord-btn-danger:hover {
+  background: var(--discord-red-hover);
+}
+
+.zoun-discord-btn-leave {
+  background: var(--zoun-surface-subtle);
+  border: 1px solid var(--zoun-card-border);
+  color: var(--zoun-text-secondary);
+}
+
+.zoun-discord-btn-leave:hover {
+  background: var(--discord-red-bg);
+  border-color: var(--discord-red-border);
+  color: var(--discord-red);
+}
+
+.zoun-discord-ping-good {
+  border-color: var(--discord-green-border);
+  background: var(--discord-green-bg);
+  color: var(--discord-green);
+}
+
+.zoun-discord-ping-warn {
+  border-color: var(--discord-amber-border);
+  background: var(--discord-amber-bg);
+  color: var(--discord-amber);
+}
+
+.zoun-discord-ping-bad {
+  border-color: var(--discord-red-border);
+  background: var(--discord-red-bg);
+  color: var(--discord-red);
+}
+
+.zoun-discord-current-channel {
+  border-color: var(--discord-green-border);
+  background: var(--discord-green-bg);
+}
+
+.zoun-surface {
+  background: var(--zoun-surface-subtle);
+  border: 1px solid var(--zoun-card-border);
+}
+
+.zoun-pill {
+  background: var(--zoun-surface-subtle);
+  border: 1px solid var(--zoun-card-border);
+}
+
+.zoun-input {
+  background: var(--zoun-input-bg);
+  border: 1px solid var(--zoun-card-border);
+  color: var(--zoun-text);
+}
+
+.zoun-accent-bg {
+  background: var(--zoun-accent);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--zoun-accent) 10%, transparent);
+}
+
+.zoun-accent-soft {
+  background: color-mix(in srgb, var(--zoun-accent) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--zoun-accent) 24%, transparent);
+  color: var(--zoun-accent);
+}
+
+.zoun-accent-text {
+  color: var(--zoun-accent);
+}
+
+/* Slider estilizado con relleno limpio */
+.zoun-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.zoun-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--zoun-thumb-bg);
+  border: 2px solid var(--zoun-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.zoun-slider:hover::-webkit-slider-thumb,
+.zoun-slider:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--zoun-accent) 10%, transparent);
+}
+
+/* Animaciones estilo Consola */
+@keyframes zounEqBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes zounSpeakingPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.8), 0 0 3px rgba(52, 211, 153, 0.10);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.95), 0 0 5px rgba(52, 211, 153, 0.18);
+  }
+}
+
+@keyframes zounFocusHalo {
+  0%, 100% {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--zoun-accent) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--zoun-accent) 75%, transparent), 0 0 4px color-mix(in srgb, var(--zoun-accent) 12%, transparent);
+  }
+}
+
+.zoun-eq-1 {
+  animation: zounEqBar 0.88s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.zoun-eq-2 {
+  animation: zounEqBar 0.62s ease-in-out 0.14s infinite;
+  transform-origin: bottom;
+}
+
+.zoun-eq-3 {
+  animation: zounEqBar 0.76s ease-in-out 0.28s infinite;
+  transform-origin: bottom;
+}
+
+.zoun-speaking-ring {
+  animation: zounSpeakingPulse 1.8s ease-in-out infinite;
+}
+
+/* Garantiza el halo luminoso de foco al navegar con mando o teclado */
+[data-gamepad-nav="true"] [data-focusable="true"]:focus {
+  outline: 2px solid var(--zoun-accent);
+  outline-offset: 2px;
+  animation: zounFocusHalo 1.6s ease-in-out infinite;
+}
+
+[data-focusable="true"]:focus-visible {
+  outline: 2px solid var(--zoun-accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar discreta dentro del Dock */
+.zoun-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.zoun-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zoun-scroll::-webkit-scrollbar-thumb {
+  background: var(--zoun-scrollbar);
+  border-radius: 9999px;
+}

@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    name: Build & Draft Release (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: ./src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run checks before release
+        run: |
+          npm run typecheck
+          npm run test
+          cargo test --manifest-path src-tauri/Cargo.toml
+
+      - name: Build Tauri bundle and publish release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "Zoun v__VERSION__"
+          releaseBody: |
+            **Zoun v__VERSION__** — console-inspired quick overlay menu for Windows 10/11.
+
+            Download the Windows installer (`.exe` or `.msi`) from the **Assets** section below.
+
+            See [CHANGELOG.md](https://github.com/manuelpc04/zoun/blob/main/CHANGELOG.md) for the full list of changes.
+          releaseDraft: false
+          prerelease: false
