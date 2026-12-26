@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoun — Menú rápido superpuesto para Windows</title>
+    <meta
+      name="description"
+      content="Menú rápido superpuesto para Windows inspirado en PS4. Controla música, volumen por aplicación y llamadas de Discord con teclado, ratón o mando sin hacer Alt+Tab."
+    />
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)" />
+    <meta property="og:title" content="Zoun — Menú rápido superpuesto para Windows" />
+    <meta
+      property="og:description"
+      content="Controla música (SMTC), audio por app (WASAPI) y Discord local desde un panel lateral nativo con soporte de mandos."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manuelpc04.github.io/zoun/" />
+    <meta property="og:image" content="https://manuelpc04.github.io/zoun/screenshots/zoun-dark-red.png" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('zoun-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a href="#top" class="brand" aria-label="Zoun">
+          <img src="favicon.svg" width="24" height="24" alt="" class="brand-mark" />
+          <span class="brand-name">Zoun</span>
+          <span class="brand-version">v0.1.0</span>
+        </a>
+
+        <nav class="topbar-actions" aria-label="Utilidades">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Cambiar a tema claro"
+          >
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+          <div class="lang-switch" role="group" aria-label="Idioma">
+            <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+            <span class="lang-sep" aria-hidden="true">/</span>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a
+            class="topbar-github"
+            href="https://github.com/manuelpc04/zoun"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero.title">
+              Controla música, audio y Discord sin hacer Alt+Tab.
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              Un menú lateral superpuesto para Windows inspirado en el menú rápido de PS4. Ábrelo desde tu mando o teclado sobre juegos en ventana sin bordes.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                class="btn-primary"
+                href="https://github.com/manuelpc04/zoun/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-i18n="hero.download">Descargar para Windows</span>
+              </a>
+
+              <a
+                class="btn-secondary"
+                href="https://github.com/manuelpc04/zoun"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero.source"
+              >
+                Ver código fuente
+              </a>
+            </div>
+
+            <p class="hero-meta" data-i18n="hero.meta">
+              Windows 10/11 x64 · Tauri 2 + Rust · Sin inyección ni hooks · MIT
+            </p>
+          </div>
+
+          <div class="hero-stage">
+            <figure class="shot-figure">
+              <button
+                type="button"
+                id="shot-trigger"
+                class="shot-frame"
+                aria-label="Cambiar captura de tema de Zoun"
+              >
+                <img
+                  src="screenshots/zoun-dark-red.png"
+                  alt="Zoun superpuesto sobre Rocket League en tema oscuro con acento rojo dinámico"
+                  class="shot-img is-active"
+                  width="1520"
+                  height="1078"
+                  loading="eager"
+                />
+                <img
+                  src="screenshots/zoun-dark-cyan.png"
+                  alt="Zoun superpuesto sobre Rocket League en tema oscuro con acento cian dinámico"
+                  class="shot-img"
+                  width="1520"
+                  height="1078"
+                  loading="eager"
+                />
+                <img
+                  src="screenshots/zoun-light-gold.png"
+                  alt="Zoun superpuesto sobre Rocket League en tema claro con acento dorado dinámico"
+                  class="shot-img"
+                  width="1520"
+                  height="1078"
+                  loading="eager"
+                />
+                <img
+                  src="screenshots/zoun-light-blue.png"
+                  alt="Zoun superpuesto sobre Rocket League en tema claro con acento azul y naranja"
+                  class="shot-img"
+                  width="1520"
+                  height="1078"
+                  loading="eager"
+                />
+              </button>
+
+              <figcaption class="shot-bar">
+                <div class="theme-picker" role="tablist" aria-label="Temas del panel">
+                  <button
+                    type="button"
+                    class="theme-chip is-active"
+                    data-slide="0"
+                    style="--chip-rgb: 239, 68, 68"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    <span class="theme-chip-fill" aria-hidden="true"></span>
+                    <span class="theme-chip-label">
+                      <span class="swatch" style="background: #ef4444" aria-hidden="true"></span>
+                      <span data-i18n="theme.0">Oscuro dinámico 1</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-chip"
+                    data-slide="1"
+                    style="--chip-rgb: 56, 189, 248"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    <span class="theme-chip-fill" aria-hidden="true"></span>
+                    <span class="theme-chip-label">
+                      <span class="swatch" style="background: #38bdf8" aria-hidden="true"></span>
+                      <span data-i18n="theme.1">Oscuro dinámico 2</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-chip"
+                    data-slide="2"
+                    style="--chip-rgb: 212, 160, 86"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    <span class="theme-chip-fill" aria-hidden="true"></span>
+                    <span class="theme-chip-label">
+                      <span class="swatch" style="background: #d4a056" aria-hidden="true"></span>
+                      <span data-i18n="theme.2">Claro dinámico 1</span>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    class="theme-chip"
+                    data-slide="3"
+                    style="--chip-rgb: 249, 101, 40"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    <span class="theme-chip-fill" aria-hidden="true"></span>
+                    <span class="theme-chip-label">
+                      <span class="swatch" style="background: #f96528" aria-hidden="true"></span>
+                      <span data-i18n="theme.3">Claro dinámico 2</span>
+                    </span>
+                  </button>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="pillars" aria-label="Características principales">
+        <div class="shell pillars-grid">
+          <div class="pillar">
+            <span class="pillar-num" aria-hidden="true">01</span>
+            <h2 data-i18n="f1.title">Música y carátula en vivo</h2>
+            <p data-i18n="f1.desc">
+              Controla Spotify, el navegador o cualquier reproductor compatible con SMTC de Windows. El panel adapta su acento a la carátula que suena.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-num" aria-hidden="true">02</span>
+            <h2 data-i18n="f2.title">Mezclador por aplicación</h2>
+            <p data-i18n="f2.desc">
+              Sube o baja el volumen maestro y el de cada aplicación por separado mediante WASAPI, con mute rápido por proceso y sin abrir el mezclador del sistema.
+            </p>
+          </div>
+
+          <div class="pillar">
+            <span class="pillar-num" aria-hidden="true">03</span>
+            <h2 data-i18n="f3.title">Discord local y cualquier mando</h2>
+            <p data-i18n="f3.desc">
+              Canales rápidos, ping, mute/deafen y volumen de 0 a 200% por persona usando RPC local. Navegable con DualSense, DualShock 4, Xbox, Switch Pro o HID.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="details" id="info">
+        <div class="shell details-grid">
+          <div class="detail-col">
+            <div class="section-head">
+              <h2 data-i18n="controls.title">Controles</h2>
+              <div class="pad-tabs" role="tablist" aria-label="Tipo de control">
+                <button type="button" class="pad-tab is-active" data-pad="ps" role="tab" aria-selected="true">PS</button>
+                <button type="button" class="pad-tab" data-pad="xbox" role="tab" aria-selected="false">Xbox</button>
+                <button type="button" class="pad-tab" data-pad="kbd" role="tab" aria-selected="false" data-i18n="controls.kbdTab">Teclado</button>
+              </div>
+            </div>
+
+            <dl class="shortcut-table" id="shortcut-list"></dl>
+
+            <p class="section-note" data-i18n="controls.note">
+              Todos los combos, la duración de pulsación y los atajos rápidos se pueden reasignar desde Ajustes.
+            </p>
+          </div>
+
+          <div class="detail-col">
+            <div class="section-head">
+              <h2 data-i18n="install.title">Instalación</h2>
+            </div>
+
+            <ol class="steps">
+              <li>
+                <span class="step-idx">1.</span>
+                <div>
+                  <strong data-i18n="install.s1Title">Descarga la última release</strong>
+                  <p data-i18n="install.s1Desc">
+                    Disponible como instalador (.exe / .msi) o ejecutable portable. Arranca en la bandeja del sistema sin ventana abierta.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx">2.</span>
+                <div>
+                  <strong data-i18n="install.s2Title">Ábrelo sobre juegos en ventana sin bordes</strong>
+                  <p data-i18n="install.s2Desc">
+                    Pulsa Ctrl+Shift+Space, F8 o mantén el botón PS / Xbox / Home. Al no inyectar código en el juego, requiere modo Borderless Windowed.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="step-idx">3.</span>
+                <div>
+                  <strong data-i18n="install.s3Title">Conecta Discord en local (opcional)</strong>
+                  <p>
+                    <span data-i18n="install.s3Desc">Usa el IPC local de Discord sin bots ni servidores externos; las credenciales se cifran con Windows DPAPI.</span>
+                    <a
+                      id="discord-guide-link"
+                      class="text-link"
+                      href="https://github.com/manuelpc04/zoun/blob/main/docs/DISCORD_SETUP.es.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-i18n="install.s3Link"
+                    >Guía de configuración →</a>
+                  </p>
+                </div>
+              </li>
+            </ol>
+
+            <p class="callout" data-i18n-html="install.smartscreen">
+              <strong>Nota sobre SmartScreen:</strong> al distribuirse sin certificado comercial de pago, Windows puede avisar de «Editor desconocido» la primera vez (<em>Más información → Ejecutar de todas formas</em>). También puedes compilarlo desde el repositorio.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span data-i18n="footer.copy">Zoun · Licencia MIT © 2026 Manuel Pérez</span>
+        <nav class="footer-links" aria-label="Enlaces del repositorio">
+          <a href="https://github.com/manuelpc04/zoun/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/manuelpc04/zoun/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+          <a id="footer-discord-link" href="https://github.com/manuelpc04/zoun/blob/main/docs/DISCORD_SETUP.es.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.discord">Guía Discord</a>
+          <a href="https://github.com/manuelpc04/zoun/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.contributing">Contribuir</a>
+          <a href="https://github.com/manuelpc04/zoun/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.security">Seguridad</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
